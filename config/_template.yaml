@@ -1,0 +1,78 @@
+# Copy this template for each target. Commit the settings before running the workflow.
+
+name: CHANGEME
+
+target:
+  pdb_id: XXXX                  # prefer apo and high resolution for the design target
+  chains: [A]                   # the chains forming the epitope; drop the rest
+  # No residue range here — `run.py prepare` measures it and builds the contig.
+  corrections: []               # [{resi: N, deposited: XXX, correct: YYY, note: ...}]
+  cross_reactivity_check:
+    pdb_id: null                # orthologue structure, if the brief asks for one
+    note: null
+
+hotspots:
+  residues: []                  # e.g. [A33, C86, C87, C88]
+  max_separation_angstrom: 25
+  evidence: {}                  # Record the source for each residue.
+
+generation:
+  binder_min: 55
+  binder_max: 85
+  diffuser_T: 50
+  noise_scale: 0.0
+  deterministic: true
+  seqs_per_backbone: 4
+  mpnn_temperature: 0.1
+  exclude_aa: "C"
+  soluble: true                 # Use false for the standard ProteinMPNN weights.
+  potentials: []
+  guide_scale: null
+  guide_decay: quadratic
+  rfdiffusion_root: null        # path to your install
+  proteinmpnn_root: null
+
+verification:
+  model: AF2-multimer model_1_multimer_v3
+  num_recycles: 3
+  initial_guess: true
+  pass_thresholds:
+    max_i_pae: 10.0
+    min_plddt: 0.80
+    min_i_ptm: 0.50
+    max_rmsd: 2.0
+  threshold_provenance: >
+    CHANGEME. Say where these came from. If they are borrowed from the
+    literature rather than calibrated on a positive control, say so.
+
+readout:
+  baseline: {}                  # fill from your unguided run
+  targets: {}                   # Set before the run.
+  not_a_decision_variable: {}
+
+selection:
+  molecule_class: single_chain  # single_chain | nanobody | scfv | fab_kappa | fab_lambda
+  n_designs: 20
+  name_prefix: CHANGEME
+  length_range: [10, 250]
+  rank_by:
+    - {field: i_pae, direction: asc}
+    - {field: i_ptm, direction: desc}
+    - {field: rmsd,  direction: asc}
+  max_per_backbone: null        # decide before seeing results, or leave null
+
+# Optional stages. Set enabled to true to run a stage.
+ensemble:
+  enabled: false
+  samples: 100
+  extra_args: []
+  gates:
+    fraction_folded_min: 0.8
+
+md:
+  enabled: false
+  frames: 25
+  ps_per_frame: 20.0
+  implicit_solvent: true
+
+out_of_scope: {}
