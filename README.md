@@ -1,6 +1,6 @@
 # Binder design pipeline
 
-RFdiffusion -> SolubleMPNN -> Alphafold2 -> BioEmu -> MD
+RFdiffusion -> SolubleMPNN -> Alphafold2 -> BioEmu, MD
 
 A Python workflow for protein binder design. RFdiffusion generates backbones, SolubleMPNN (toggleable between ProteinMPNN) designs sequences, and AlphaFold2 (AF2) scores the designs. Each target has its own config. BioEmu and molecular dynamics (MD) are optional, off by default.
 
