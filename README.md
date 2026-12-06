@@ -6,6 +6,8 @@ A Python workflow for protein binder design. RFdiffusion generates backbones, So
 
 The tests cover structure handling, analysis, and selection. For the pH switch tests, message me
 
+Btw, BioEmu can't generate the multi-chain bound complex frames, use OpenMM MD
+
 ## Getting started
 
 Install the Python dependency (PyYAML) and copy the target template:
